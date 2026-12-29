@@ -1,0 +1,1340 @@
+<!--
+PROJECT_TITLE = Сьнежань
+PROJECT_DESCRIPTION = Зімовы музычна-паэтычны зборнік праекта «Музыка Вершаў»: Каляды, Новы год і творы беларускіх паэтаў.
+PROJECT_YEARS = 2026
+PROJECT_URL = https://muzykaviersau.github.io/sniezan/
+PROJECT_COVER = sniezan-cover
+PROJECT_BACKGROUND = sniezan-background
+PROJECT_POEM_BACKGROUND = sniezan-poem
+PROJECT_OG_IMAGE = sniezan-og
+-->
+
+<!doctype html>
+<html lang="be">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Сьнежань | Музыка Вершаў</title>
+
+    <meta
+      name="description"
+      content="Зімовы музычна-паэтычны зборнік праекта «Музыка Вершаў»: Каляды, Новы год і творы беларускіх паэтаў."
+    />
+    <meta name="author" content="Музыка Вершаў" />
+    <meta name="theme-color" content="#1a1a1a" />
+
+    <meta property="og:title" content="Сьнежань | Музыка Вершаў" />
+    <meta
+      property="og:description"
+      content="Зімовы музычна-паэтычны зборнік праекта «Музыка Вершаў»: Каляды, Новы год і творы беларускіх паэтаў."
+    />
+    <meta
+      property="og:image"
+      content="https://muzykaviersau.github.io/sniezan/images/sniezan-og.jpg"
+    />
+    <meta property="og:image:alt" content="Сьнежань | Музыка Вершаў" />
+    <meta
+      property="og:url"
+      content="https://muzykaviersau.github.io/sniezan/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="be_BY" />
+    <meta property="og:site_name" content="Музыка Вершаў" />
+
+    <link rel="canonical" href="https://muzykaviersau.github.io/sniezan/" />
+    <link rel="icon" href="icons/favicon.png" type="image/png" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: "CormorantLocal";
+        src: url("fonts/cormorant-regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: "CormorantLocal";
+        src: url("fonts/cormorant-semibold.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+      }
+      body {
+        min-height: 100vh;
+
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)),
+          url("images/sniezan-background.webp");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      h2 {
+        color: #d8b36a;
+        font-size: 32px;
+      }
+      .music-panel {
+        position: absolute;
+
+        left: 0px;
+
+        width: calc(100% - 40px);
+
+        z-index: 2;
+      }
+      .player {
+        width: 100%;
+        margin-top: 25px;
+        position: relative;
+        z-index: 2;
+      }
+      #currentTrack {
+        font-family: "Ubuntu", sans-serif;
+        font-size: 18px;
+        font-weight: 400;
+        color: #d9c39a;
+      }
+      .mobile-realname {
+        font-size: 11px;
+        color: #999;
+        font-style: italic;
+        letter-spacing: 0.3px;
+      }
+      .track-marquee {
+        position: relative;
+        overflow: hidden;
+        width: 438px;
+        height: 40px;
+        margin-top: 15px;
+      }
+      .realname {
+        margin-left: 50px;
+        margin-top: 8px;
+        margin-bottom: 18px;
+        color: #b8aa8e;
+        font-family: Inter, sans-serif;
+        font-size: 12px;
+        font-weight: 300;
+        letter-spacing: 0.4px;
+      }
+      .track-marquee span {
+        position: absolute;
+        white-space: nowrap;
+      }
+      @keyframes trackIntro {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      .track {
+        background: rgba(40, 40, 45, 0.85);
+        padding: 4px 16px;
+        margin: 5px 0;
+        border-radius: 10px;
+        cursor: pointer;
+        color: #f5f5f5;
+        width: 100%;
+        height: 48px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+      }
+      .track strong {
+        display: block;
+        margin-bottom: -2%;
+        font-family: Inter, sans-serif;
+        font-weight: 500;
+      }
+      .track:hover {
+        background: #2e2e2e;
+      }
+      .track-number {
+        font-size: 11px;
+        font-weight: 400;
+        color: #b8aa8e;
+        opacity: 0.65;
+      }
+      .active {
+        background: #7a5228;
+        box-shadow:
+          0 0 18px rgba(193, 139, 58, 0.45),
+          0 0 30px rgba(193, 139, 58, 0.2);
+      }
+      #playlist {
+        margin-top: 0px;
+      }
+      .project-note {
+        background: transparent;
+        text-align: center;
+        transform: translateY(-10px);
+        position: relative;
+        z-index: 2;
+      }
+      .playlist-panel {
+        position: absolute;
+
+        top: 180px;
+        left: 0;
+
+        width: 800px;
+
+        z-index: 2;
+      }
+      .player-panel {
+        position: absolute;
+
+        top: 400px;
+        left: 0px;
+
+        width: 800px;
+
+        z-index: 3;
+      }
+      .credit-panel {
+        position: absolute;
+
+        top: 555px;
+        left: 50px;
+
+        width: 700px;
+
+        z-index: 2;
+      }
+      .divider-line {
+        position: absolute;
+
+        left: 58%;
+
+        top: -67px;
+
+        height: 900px;
+
+        width: 1px;
+
+        background: rgba(216, 179, 106, 0.25);
+      }
+      .track {
+        height: auto;
+        min-height: 48px;
+      }
+
+      .track-content {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .track-author {
+        font-size: 11px;
+        color: #b8aa8e;
+        font-weight: 300;
+        margin-top: 6px;
+        opacity: 0.85;
+      }
+      .premiere-mark {
+        color: #d8b36a;
+        text-shadow: 0 0 8px rgba(216, 179, 106, 0.4);
+      }
+      .now {
+        color: #d8d8d8;
+        font-size: 1.05em;
+        width: 450px;
+      }
+      .layout {
+        min-height: 920px;
+        display: flex;
+        gap: 40px;
+        max-width: 1400px;
+        margin: auto;
+        align-items: flex-start;
+        padding-bottom: 70px;
+      }
+      .title {
+        font-family: "CormorantLocal", serif;
+        font-size: 82px;
+        font-weight: 700;
+        color: #d9c39a;
+        margin: 0;
+        line-height: 1;
+      }
+
+      .subtitle {
+        font-size: 9px;
+        color: #c9c9c9;
+        margin-top: -15px;
+        margin-left: 107px;
+      }
+      .left {
+        background: transparent;
+        position: relative;
+        overflow: visible;
+        padding-right: 80px;
+        padding-left: 20px;
+        flex: 5;
+      }
+
+      .right h1 {
+        color: #d9c39a;
+        text-shadow: 0 0 10px rgba(217, 195, 154, 0.25);
+      }
+      .right {
+        transform: translate(30px, 0px);
+      }
+      .description {
+        overflow: hidden;
+        position: relative;
+        height: 890px;
+        width: 535px;
+        max-width: 820px;
+
+        margin: 1px auto;
+
+        color: #f0f0f0;
+        font-family: Inter, sans-serif;
+        font-weight: 300;
+        font-size: 13px;
+        line-height: 1.65;
+        letter-spacing: 0px;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+          url("images/sniezan-poem.jpg");
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+
+        border-right: 3px solid #c18b3a;
+        border-radius: 12px;
+      }
+      .poem-bg {
+        position: absolute;
+
+        inset: 0;
+
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+          url("images/sniezan-poem.jpg");
+
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+      }
+      .poem-text strong {
+        color: #e5cfa0;
+      }
+      .poem-text em {
+        color: #e3d0aa;
+      }
+      .poem-text {
+        position: absolute;
+        top: 60px;
+        left: 20px;
+        width: calc(100% - 40px);
+        height: 790px;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .poem-header {
+        flex-shrink: 0;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      /*.left-column {
+        background: rgba(255, 0, 0, 0.25);
+      }
+      .right-column {
+        background: rgba(0, 0, 255, 0.25);
+      }*/
+      .left-column,
+      .right-column {
+        padding-left: 0;
+      }
+      .poem-columns {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+        gap: 16px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #8b6a3b transparent;
+      }
+      .poem-column {
+        width: 100%;
+        max-width: 390px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .poem-end-date {
+        text-align: center;
+        margin-top: 20px;
+        opacity: 0.7;
+      }
+      .description p {
+        margin-bottom: 16px;
+        width: 100%;
+        max-width: none;
+      }
+      #visualizer {
+        width: 100%;
+        height: 80px;
+        display: block;
+        margin: 25px 0 15px 0;
+      }
+
+      .mobile-caption {
+        display: none;
+      }
+
+      .hero {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .mini-cover {
+        width: 300px;
+        height: 380px;
+        object-fit: cover;
+        border-radius: 12px;
+        flex-shrink: 0;
+      }
+      .ig-link {
+        transform: translateY(-18px);
+      }
+      .hero-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 10px;
+      }
+      .project-brand {
+        background: radial-gradient(
+          circle,
+          rgba(0, 0, 0, 0.25),
+          rgba(0, 0, 0, 0)
+        );
+
+        padding: 6px 8px;
+        position: fixed;
+        left: 14px;
+        bottom: 90px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.8s ease;
+        z-index: 999;
+      }
+      .project-brand.poem-ending {
+        opacity: 1;
+        visibility: visible;
+      }
+      .social-icons {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        transform: translateY(-22px) translateX(20px);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+
+        pointer-events: none;
+      }
+
+      .hero-info h1 {
+        padding-left: 40px;
+        margin: 0 0 10px;
+      }
+      @font-face {
+        font-family: "Cormorant";
+        src: url("fonts/Cormorant-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: "Cormorant";
+        src: url("fonts/Cormorant-SemiBold.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+      }
+      .poem-columns {
+        display: block;
+      }
+
+      .poem-column {
+        width: 100%;
+      }
+      #repeatBtn {
+        display: block;
+        margin: 12px auto 0;
+        padding: 7px 14px;
+        background: rgba(40, 40, 45, 0.85);
+        border: 1px solid #8b6a3b;
+        border-radius: 8px;
+        color: #d9c39a;
+        font-family: "Ubuntu", sans-serif;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      #repeatBtn.active-repeat {
+        background: #7a5228;
+        color: #fff;
+        box-shadow: 0 0 12px rgba(193, 139, 58, 0.35);
+      }
+      @media (max-width: 900px) {
+        a {
+          -webkit-tap-highlight-color: transparent;
+        }
+        .layout {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+
+          width: 100%;
+          max-width: 100%;
+          margin: 0;
+          padding-bottom: 0;
+          min-height: 0;
+        }
+        .active {
+          background: #7a5228 !important;
+          box-shadow: 0 0 15px rgba(216, 179, 106, 0.25) !important;
+        }
+        .left {
+          border-right: none;
+          padding-left: 0;
+          padding-right: 0;
+          width: 100%;
+          flex: none;
+        }
+        .hero {
+          display: block;
+          width: 300px;
+          margin: 0 auto;
+          position: relative;
+        }
+        .mobile-caption {
+          width: 300px;
+          max-width: 300px;
+          margin-left: auto;
+          margin-right: auto;
+          display: block;
+          text-align: center;
+
+          margin-top: 42px;
+        }
+
+        .mobile-author {
+          font-family: "CormorantLocal", serif;
+          font-weight: 600;
+          margin-bottom: 22px;
+          font-size: 22px;
+          color: #d9c39a;
+        }
+        .realname {
+          display: none;
+        }
+        .mobile-years {
+          font-family: "CormorantLocal", serif;
+          font-size: 14px;
+          color: #bfbfbf;
+          line-height: 1.4;
+        }
+        .mobile-realname {
+          font-family: "Cormorant", serif;
+        }
+        .track {
+          width: 300px;
+          margin: 5px auto;
+        }
+        #playlist {
+          width: 100%;
+          max-width: 360px;
+          margin: 70px auto 0;
+          position: relative;
+          z-index: 2;
+        }
+        .player {
+          display: block;
+          width: 300px;
+          max-width: 300px;
+          margin: 0 auto;
+          box-shadow: 0 0 25px rgba(193, 139, 58, 0.12);
+        }
+        .project-note {
+          margin: 35px 0 40px;
+        }
+        .title {
+          display: none;
+        }
+
+        .subtitle {
+          display: none;
+        }
+        .right {
+          width: 100%;
+          max-width: 100%;
+          transform: none;
+          flex: none;
+        }
+        .track strong {
+          font-size: 12px;
+        }
+        .cover {
+          max-width: 350px;
+        }
+        #visualizer {
+          display: none;
+        }
+        .now {
+          display: none;
+        }
+        .track-marquee {
+          display: none;
+        }
+        .description {
+          min-height: 0;
+          width: calc(100vw - 30px);
+          max-width: 380px;
+          margin-left: auto;
+          margin-right: auto;
+          margin-top: -40px;
+
+          box-sizing: border-box;
+          overflow: hidden;
+          height: auto;
+          padding: 40px 20px 100px 20px;
+
+          font-size: 18px;
+          line-height: 1.8;
+
+          border-right: 3px solid #c18b3a;
+          background-size: cover;
+          background-position: center;
+        }
+        .poem-column {
+          width: 100%;
+          max-width: none;
+          margin: 0;
+          font-size: 10.3px;
+          line-height: 1.65;
+        }
+
+        .poem-columns {
+          display: block;
+          flex: none;
+          min-height: 0;
+          height: auto;
+          overflow: visible;
+          padding-right: 18px;
+          box-sizing: border-box;
+        }
+        .project-brand {
+          position: fixed;
+          left: 40px;
+          bottom: 12px;
+
+          gap: 10px;
+
+          transition: opacity 0.8s ease;
+        }
+
+        .social-icons img {
+          width: 18px;
+          height: 18px;
+        }
+        .project-brand.poem-ending {
+          opacity: 0.55;
+        }
+        .mv-logo {
+          height: 22px;
+        }
+        h1 {
+          font-size: 42px;
+        }
+
+        h2 {
+          font-size: 28px;
+        }
+        .playlist-panel {
+          position: static;
+          width: 300px;
+          margin: 0 auto;
+        }
+        .player-panel {
+          position: static;
+          width: 100%;
+          max-width: 360px;
+          margin: 0 auto;
+        }
+        .credit-panel {
+          position: static;
+          width: 100%;
+          max-width: 360px;
+          margin: 0 auto;
+        }
+        .music-panel {
+          position: static;
+          width: 100%;
+        }
+        .poem-text {
+          position: relative;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: auto;
+          display: block;
+          padding-right: 0;
+        }
+        .divider-line {
+          display: none;
+        }
+        .social-icons {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+        .description::after {
+          content: "";
+          position: absolute;
+
+          left: 0;
+          right: 0;
+          bottom: 0;
+
+          height: 80px;
+
+          background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0),
+            rgba(0, 0, 0, 0.95)
+          );
+
+          pointer-events: none;
+        }
+      }
+
+      .project-brand:hover {
+        transition: opacity 0.3s ease;
+      }
+      .social-icons img {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
+      .mv-logo {
+        height: 90px;
+        width: auto;
+
+        opacity: 0.6;
+
+        transition:
+          opacity 0.3s ease,
+          filter 0.3s ease;
+      }
+      .poem-column p {
+        margin-bottom: 10px;
+      }
+
+      .project-brand.social-open .social-icons {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(-22px) translateX(0);
+        pointer-events: auto;
+      }
+      /* Навядзенне на МВ */
+
+      .project-brand:has(.mv-logo:hover) .social-icons img {
+        opacity: 1;
+      }
+
+      .project-brand:has(.mv-logo:hover) .mv-logo {
+        opacity: 1;
+
+        filter: brightness(1.2) drop-shadow(0 0 8px rgba(216, 179, 106, 0.35));
+      }
+
+      /* Навядзенне на Instagram */
+
+      .project-brand:has(.ig-link:hover) .ig-link img {
+        opacity: 1;
+      }
+
+      .project-brand:has(.ig-link:hover) .fb-link img,
+      .project-brand:has(.ig-link:hover) .mv-logo {
+        opacity: 0.25;
+      }
+
+      /* Навядзенне на Facebook */
+
+      .project-brand:has(.fb-link:hover) .fb-link img {
+        opacity: 1;
+      }
+
+      .project-brand:has(.fb-link:hover) .ig-link img,
+      .project-brand:has(.fb-link:hover) .mv-logo {
+        opacity: 0.25;
+      }
+      .project-note .heritage {
+        font-size: 8px;
+        color: rgba(217, 195, 154, 0.6);
+        letter-spacing: 0.5px;
+      }
+
+      .project-note .project-credit {
+        margin-top: 8px;
+        font-size: 10px;
+        color: rgba(181, 181, 181, 0.55);
+      }
+
+      .project-note .project-credit a {
+        color: #b8843c;
+        text-decoration: none;
+      }
+
+      .project-note .project-credit a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div class="left">
+        <div class="hero">
+          <img src="images/sniezan-cover.jpg" class="mini-cover" />
+          <div class="hero-info">
+            <h1 class="title">Сьнежань</h1>
+            <div class="realname">Зімовы музычна-паэтычны зборнік</div>
+            <div class="subtitle">2026</div>
+            <canvas id="visualizer"></canvas>
+            <div class="now">
+              <div class="track-marquee">
+                <span id="currentTrack"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-caption">
+          <div class="mobile-author">Сьнежань</div>
+          <div class="mobile-realname">Зімовы музычна-паэтычны зборнік</div>
+          <div class="mobile-years">2026</div>
+        </div>
+
+        <div class="music-panel">
+          <div class="playlist-panel">
+            <div id="playlist"></div>
+          </div>
+
+          <div class="player-panel">
+            <audio id="player" controls class="player"></audio>
+            <button
+              id="repeatBtn"
+              type="button"
+              aria-pressed="false"
+              title="Паўтор бягучага трэка"
+            >
+              ↻ Трэк
+            </button>
+          </div>
+          <div class="credit-panel">
+            <div class="project-note">
+              <div class="heritage">
+                З ПАВАГАЙ ДА АЎТАРАЎ І ЛЮБОЎЮ ДА БЕЛАРУСКАЙ СПАДЧЫНЫ
+              </div>
+
+              <div class="project-credit">
+                Музыка створана пры дапамозе
+                <a
+                  href="https://meloflow.ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  MeloFlow
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- left -->
+      <div class="divider-line"></div>
+      <div class="right">
+        <div class="description">
+          <div class="poem-bg"></div>
+
+          <div class="poem-text" id="poem-0">
+            <div class="poem-header">
+              <strong>Ларыса Геніюш</strong><br />
+              <em>СЬВЯТЫ ВЕЧАР</em>
+            </div>
+
+            <div class="poem-columns">
+              <div class="poem-column left-column">
+                <p>
+                  Каляда, Каляда, на зямлі — Сьвяты Вечар,<br />
+                  нарадзіўся ў ясьлях Збавіцель і Бог.<br />
+                  І пасталі бярозаў танклявыя сьвечкі<br />
+                  паабапал засьнежаных, белых дарог.
+                </p>
+
+                <p>
+                  Халадно. Мо таму, што зіма на парозе,<br />
+                  адчуваецца лютасьць суровай пары,<br />
+                  а ў полі пустым па шырокай дарозе<br />
+                  плачуць нечаму сумна ліхія вятры.
+                </p>
+
+                <p>
+                  Чым жа сэрцы сагрэць, як той холад адужаць?<br />
+                  Ці агеньчыкам цьмяным у сялянскім акне,<br />
+                  Калядою сьвятой, што насуперак сьцюжам<br />
+                  цеплынёй чалавечыя сэрцы кране?
+                </p>
+
+                <p>
+                  Каляда, Каляда... Нават зорам трывожна.<br />
+                  Па заблытаных сьцежках крутога жыцьця<br />
+                  да сваіх у гэты вечар сьпяшаецца кожны,<br />
+                  дзе ў сям'і за сталом нас чакае куцьця.
+                </p>
+
+                <p>
+                  Сена пах і яліны, стаяць розныя стравы,<br />
+                  прытаміўшыся, маці шчасьліва маўчыць.<br />
+                  Садзяцца сыны на шырокія лавы,<br />
+                  што сышліся дамоў, каб душой адпачыць.
+                </p>
+
+                <p>
+                  Добра сесьці разам, сьлязу радасьці ўцерці,<br />
+                  адчуваць, што ў застольлі, што побач браты,<br />
+                  у душы чысьціня і ўзьнёслыя сэрцы,<br />
+                  бо зь людзьмі разам Бог у гэты Вечар Сьвяты.
+                </p>
+              </div>
+
+              <div class="poem-column right-column">
+                <p>
+                  Сёньня сэрцам з усімі куцьцю разьдзяляем,<br />
+                  хто за стол наш ня змог на вячэру прыйсьці,<br />
+                  усіх далёкіх і родных сваіх успамінаем<br />
+                  і дабра ўсім і шчасьця жадаем у жыцьці.
+                </p>
+
+                <p>
+                  Няхай будзе вам цёпла, бы ў бацькавай хаце,<br />
+                  у гэтым сьвеце шырокім, дзе столькі дарог.<br />
+                  Няхай людзі зямлі для вас будуць, як брацьця,<br />
+                  і жыцьцёвыя сьцежкі прастуе вам Бог.
+                </p>
+
+                <p>
+                  Можа, хто занямог, можа, хто пахіснуўся,<br />
+                  загубіўшы сумленьне ў нялёгкім жыцьці,<br />
+                  прытаміўся ў шуканьні свае Беларусі —<br />
+                  памажэце й такім на вячэру прыйсьці.
+                </p>
+
+                <p>
+                  За сьвяточным сталом — няхай кожнаму месца<br />
+                  каля вернага сэрца сясьцёр і братоў.<br />
+                  Няхай будзе ў вас, як у харошай сямейцы,<br />
+                  усім пароўні ў жыцьці і куцьця, і любоў.
+                </p>
+
+                <p class="last-stanza">
+                  Няхай вера ў любоў, свая мова ў застольлі,<br />
+                  а ў думках — зямля, дзе спачылі дзяды,<br />
+                  няхай усюды ласкава спрыяе вам доля,<br />
+                  а любоў, чалавечнасьць мацуе рады!
+                </p>
+              </div>
+            </div>
+            <p class="poem-end-date"></p>
+          </div>
+          <div class="poem-text" id="poem-1" style="display: none">
+            <div class="poem-header">
+              <strong>Максім Багдановіч</strong><br />
+              <em>ЗІМОЙ</em>
+            </div>
+
+            <div class="poem-columns">
+              <div class="poem-column left-column">
+                <p>
+                  Здароў, марозны, звонкі вечэр!<br />
+                  Здароў, скрыпучы, мяккі сьнег!<br />
+                  Мяцель ня вее, сціхнуў вецер,<br />
+                  І волен лёгкіх санак бег.
+                </p>
+
+                <p>
+                  Як мары, белые бярозы<br />
+                  Пад сінявой начной стаяць.<br />
+                  У небі зоркі ад марозу<br />
+                  Пахаладзеўшые дрыжаць.
+                </p>
+
+                <p>
+                  Вільготны месяц стуль на поле<br />
+                  Празрысты, сьветлы стоўп спусьціў<br />
+                  І рызай срэбнаю раздольле<br />
+                  Сьнягоў сінеючых пакрыў.
+                </p>
+
+                <p>
+                  Ўзрывайце-ж іх санямі, коні!<br />
+                  Зьвіні, вясёлых бомоў медзь!<br />
+                  Вакол лятуць бары і гоні,<br />
+                  Ў грудзях пачала кроў кіпець.
+                </p>
+              </div>
+            </div>
+
+            <p class="poem-end-date">1914 г.</p>
+          </div>
+          <div class="poem-text" id="poem-2" style="display: none">
+            <div class="poem-header">
+              <strong>Уладзімер Караткевіч</strong><br />
+              <em>МОВА</em>
+            </div>
+
+            <div class="poem-columns">
+              <div class="poem-column left-column">
+                <p>
+                  Праваслаўны або каталіцкі,<br />
+                  Ці які там твой будзе парог,—<br />
+                  Яе разам з матчынай цыцкаю<br />
+                  Даў табе ў твае вусны бог.
+                </p>
+
+                <p>
+                  Пі. І ведай: гіне ў пракляцьцях<br />
+                  І зь дзярма павек ня ўстае<br />
+                  Той, хто выплюнуў цыцку маці<br />
+                  Або злосна ўкусіў яе.
+                </p>
+
+                <p>
+                  І на іншых вяршынях суровых<br />
+                  (Вера! Роўнасць! Свабода! Край!)<br />
+                  Ты струменьчык матчынай мовы,<br />
+                  Быццам маці, не забывай.
+                </p>
+
+                <p>
+                  Ты забыў? Ну што ж, на дасьвецьці<br />
+                  Ты бяз сонца будзеш канаць...<br />
+                  Шмат прыўкрасных грудзей на сьвеце,<br />
+                  Ды ня ўспоіць цябе — ні адна...
+                </p>
+
+                <p>
+                  Сярод іншых сьвятынь неаджыўшых<br />
+                  Даў яе нам на кожны парог,<br />
+                  Твар да нас,— усялякіх,— схіліўшы<br />
+                  Зь невымернаю літасьцю бог.
+                </p>
+              </div>
+            </div>
+
+            <p class="poem-end-date">07.05.1976</p>
+          </div>
+          <div class="poem-text" id="poem-3" style="display: none">
+            <div class="poem-header">
+              <strong>Янка Купала</strong><br />
+              <em>З НОВЫМ ГОДАМ!</em>
+            </div>
+
+            <div class="poem-columns">
+              <div class="poem-column left-column">
+                <p>
+                  З Новым Годам, з Новым Годам!<br />
+                  З новай песьняй, з новай казкай!<br />
+                  Зачаруем мімаходам<br />
+                  Долі ходы думкай-краскай!
+                </p>
+
+                <p>
+                  Кінем покліч гулка-звонны<br />
+                  Ад ваконца да ваконца,<br />
+                  Сьвет паклічам мёртва-сонны<br />
+                  Аж да сонца, аж да сонца!
+                </p>
+
+                <p>
+                  Для унукаў, для праўнукаў<br />
+                  Расьцярэбім сьцежкі-шляхі;<br />
+                  Хай пануюць над прынукай —<br />
+                  Каб аж к небу лёту ўзмахі!..
+                </p>
+
+                <p>
+                  Над зямлёй зардзіць вясёлка<br />
+                  Посьле бураў, ліхалецьцяў;<br />
+                  Бацьку, маці жыць нялёгка, —<br />
+                  Хай-жа лёгка жывуць дзеці!
+                </p>
+
+                <p>
+                  З Новым Годам, што крыніцай<br />
+                  Новай пойдзе ў пераходзе,<br />
+                  Беларуская зямліца!<br />
+                  Беларускі наш народзе!
+                </p>
+              </div>
+            </div>
+
+            <p class="poem-end-date">1922 г.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- right -->
+    <!-- layout -->
+    <div class="project-brand">
+      <div class="social-icons">
+        <a
+          class="ig-link"
+          href="https://www.instagram.com/alehlazouski/"
+          target="_blank"
+        >
+          <img src="icons/instagram-white.png" />
+        </a>
+
+        <a
+          class="fb-link"
+          href="https://www.facebook.com/muzykaviersau"
+          target="_blank"
+        >
+          <img src="icons/facebook-white.png" />
+        </a>
+      </div>
+
+      <a href="https://muzykaviersau.github.io/bibliateka/">
+        <img
+          src="icons/mv-logo-white.png"
+          alt="Бібліятэка Музыкі Вершаў"
+          class="mv-logo"
+        />
+      </a>
+    </div>
+    <script>
+      const tracks = [
+        {
+          title: "СЬВЯТЫ ВЕЧАР",
+          author: "Ларыса Геніюш",
+          url: "https://pub-e3a8ac85fed848229fd7494849f08867.r2.dev/audio/3bd42c51-8f27-44e1-a278-3e3db4f4d860.mp3",
+        },
+        {
+          title: "ЗІМОЙ",
+          author: "Максім Багдановіч",
+          url: "https://pub-e3a8ac85fed848229fd7494849f08867.r2.dev/audio/e4c924c1-3fbd-4653-a665-8f8ade82378f.mp3",
+        },
+        {
+          title: "МОВА",
+          author: "Уладзімер Караткевіч",
+          url: "https://pub-e3a8ac85fed848229fd7494849f08867.r2.dev/audio/a0c686d3-f44b-4228-9d3e-8763553de8ee.mp3",
+        },
+        {
+          title: "З НОВЫМ ГОДАМ",
+          author: "Янка Купала",
+          url: "https://pub-e3a8ac85fed848229fd7494849f08867.r2.dev/audio/b32b0655-4b86-455a-823b-732efbb5d0e4.mp3",
+        },
+      ];
+
+      const player = document.getElementById("player");
+      const repeatBtn = document.getElementById("repeatBtn");
+      let repeatTrack = false;
+
+      repeatBtn.addEventListener("click", () => {
+        repeatTrack = !repeatTrack;
+        repeatBtn.classList.toggle("active-repeat", repeatTrack);
+        repeatBtn.setAttribute("aria-pressed", String(repeatTrack));
+      });
+      const playlist = document.getElementById("playlist");
+      const currentTrack = document.getElementById("currentTrack");
+
+      let current = 0;
+      function showPoem(index) {
+        document.querySelectorAll(".poem-text").forEach((poem) => {
+          poem.style.display = "none";
+        });
+
+        const selectedPoem = document.getElementById("poem-" + index);
+
+        if (selectedPoem) {
+          selectedPoem.style.display = "";
+          const scrollArea = selectedPoem.querySelector(".poem-columns");
+          if (scrollArea) {
+            scrollArea.scrollTop = 0;
+          }
+        }
+      }
+      function loadTrack(index) {
+        current = index;
+        showPoem(index);
+        player.src = tracks[index].url;
+
+        currentTrack.textContent = tracks[index].title;
+
+        currentTrack.style.animation = "none";
+        currentTrack.offsetHeight;
+        currentTrack.style.animation = "trackIntro 2s ease-out forwards";
+
+        document.querySelectorAll(".track").forEach((el, i) => {
+          el.classList.toggle("active", i === index);
+        });
+      }
+
+      tracks.forEach((track, index) => {
+        const div = document.createElement("div");
+
+        div.className = "track";
+
+        const title = track.premiere
+          ? "<span class='premiere-mark'>✦</span> " + track.title
+          : track.title;
+
+        div.innerHTML =
+          "<div class='track-content'>" +
+          "<strong>" +
+          "<span class='track-number'>" +
+          String(index + 1).padStart(2, "0") +
+          ".</span> " +
+          title +
+          "</strong>" +
+          "<div class='track-author'>" +
+          track.author +
+          "</div>" +
+          "</div>";
+
+        div.onclick = () => {
+          loadTrack(index);
+          player.play();
+        };
+
+        playlist.appendChild(div);
+      });
+
+      player.addEventListener("ended", () => {
+        if (repeatTrack) {
+          player.currentTime = 0;
+          player.play();
+          return;
+        }
+
+        if (current < tracks.length - 1) {
+          loadTrack(current + 1);
+        } else {
+          loadTrack(0);
+        }
+
+        player.play();
+      });
+
+      loadTrack(0);
+      const canvas = document.getElementById("visualizer");
+      const ctx = canvas.getContext("2d");
+      canvas.width = canvas.parentElement.offsetWidth;
+      canvas.height = 80;
+
+      const gap = 2;
+      const barWidth = 3;
+      const bars = Math.floor(canvas.width / (barWidth + gap));
+
+      const values = Array(bars).fill(20);
+
+      function drawVisualizer() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < bars; i++) {
+          values[i] += (Math.random() - 0.5) * 6;
+
+          values[i] = Math.max(8, Math.min(70, values[i]));
+
+          const h = values[i];
+
+          ctx.fillStyle = "#d8b36a";
+
+          ctx.fillRect(
+            i * (barWidth + gap) - 10,
+            canvas.height - h,
+            barWidth,
+            h,
+          );
+        }
+        requestAnimationFrame(drawVisualizer);
+      }
+
+      drawVisualizer();
+
+      const brand = document.querySelector(".project-brand");
+
+      let hideTimer;
+
+      function showSocials() {
+        clearTimeout(hideTimer);
+        brand.classList.add("social-open");
+      }
+
+      function hideSocials() {
+        hideTimer = setTimeout(() => {
+          brand.classList.remove("social-open");
+        }, 5000);
+      }
+
+      brand.addEventListener("mouseenter", showSocials);
+      brand.addEventListener("mouseleave", hideSocials);
+      const trigger = document.querySelector(".poem-end-date");
+
+      window.addEventListener("scroll", () => {
+        const rect = trigger.getBoundingClientRect();
+
+        if (rect.top <= window.innerHeight) {
+          brand.classList.add("poem-ending");
+        } else {
+          brand.classList.remove("poem-ending");
+        }
+      });
+    </script>
+  </body>
+</html>
