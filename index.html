@@ -142,7 +142,7 @@ PROJECT_OG_IMAGE = sniezan-og
         }
       }
       .track {
-        background: rgba(40, 40, 45, 0.85);
+        background: rgba(117, 117, 124, 0.082);
         padding: 4px 16px;
         margin: 5px 0;
         border-radius: 10px;
@@ -169,11 +169,17 @@ PROJECT_OG_IMAGE = sniezan-og
         color: #b8aa8e;
         opacity: 0.65;
       }
-      .active {
-        background: #7a5228;
+      .track.active {
+        background: rgba(255, 170, 0, 0.295);
+        border: 1px solid rgba(255, 218, 170, 0.6);
+
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+
         box-shadow:
-          0 0 18px rgba(193, 139, 58, 0.45),
-          0 0 30px rgba(193, 139, 58, 0.2);
+          0 4px 18px rgba(0, 0, 0, 0.12),
+          inset 0 1px 0 rgba(255, 220, 160, 0.16),
+          0 0 14px rgba(184, 132, 60, 0.12);
       }
       #playlist {
         margin-top: 0px;
@@ -420,6 +426,7 @@ PROJECT_OG_IMAGE = sniezan-og
         object-fit: cover;
         border-radius: 12px;
         flex-shrink: 0;
+        transform: translateY(10px);
       }
       .ig-link {
         transform: translateY(-18px);
@@ -495,22 +502,79 @@ PROJECT_OG_IMAGE = sniezan-og
       .poem-column {
         width: 100%;
       }
-      #repeatBtn {
-        display: block;
-        margin: 12px auto 0;
-        padding: 7px 14px;
-        background: rgba(40, 40, 45, 0.85);
-        border: 1px solid #8b6a3b;
-        border-radius: 8px;
+      /* Новы прайгравальнік «Сьнежня» */
+
+      .custom-player {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px 18px;
+        margin-top: 25px;
+
+        background: rgba(22, 22, 26, 0.82);
+        border: 1px solid rgba(216, 179, 106, 0.35);
+        border-radius: 14px;
+        box-shadow: 0 0 25px rgba(193, 139, 58, 0.12);
+
         color: #d9c39a;
         font-family: "Ubuntu", sans-serif;
+      }
+
+      .player-btn {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: #d9c39a;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .player-btn:hover {
+        color: #fff0ca;
+        background: rgba(216, 179, 106, 0.12);
+      }
+
+      .custom-player #currentTime,
+      .custom-player #duration {
+        flex-shrink: 0;
         font-size: 12px;
+        color: #c9b58e;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #seekBar {
+        flex: 1;
+        min-width: 0;
+        height: 4px;
+        margin: 0;
+        cursor: pointer;
+        accent-color: #d8b36a;
+      }
+
+      #repeatBtn {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        margin: 0;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 50%;
+        background: transparent;
+        color: #d9c39a;
+        font-size: 22px;
         cursor: pointer;
       }
 
       #repeatBtn.active-repeat {
-        background: #7a5228;
-        color: #fff;
+        background: rgba(193, 139, 58, 0.25);
+        border-color: #d8b36a;
+        color: #ffe0a0;
         box-shadow: 0 0 12px rgba(193, 139, 58, 0.35);
       }
       @media (max-width: 900px) {
@@ -528,10 +592,7 @@ PROJECT_OG_IMAGE = sniezan-og
           padding-bottom: 0;
           min-height: 0;
         }
-        .active {
-          background: #7a5228 !important;
-          box-shadow: 0 0 15px rgba(216, 179, 106, 0.25) !important;
-        }
+
         .left {
           border-right: none;
           padding-left: 0;
@@ -586,6 +647,26 @@ PROJECT_OG_IMAGE = sniezan-og
           position: relative;
           z-index: 2;
         }
+        .custom-player {
+          width: 300px;
+          max-width: 100%;
+          margin: 25px auto 0;
+          padding: 10px 8px;
+          gap: 5px;
+        }
+
+        .player-btn,
+        #repeatBtn {
+          width: 28px;
+          height: 28px;
+          font-size: 17px;
+        }
+
+        .custom-player #currentTime,
+        .custom-player #duration {
+          font-size: 10px;
+        }
+
         .player {
           display: block;
           width: 300px;
@@ -614,6 +695,9 @@ PROJECT_OG_IMAGE = sniezan-og
         }
         .cover {
           max-width: 350px;
+        }
+        .mini-cover {
+          transform: none;
         }
         #visualizer {
           display: none;
@@ -833,6 +917,40 @@ PROJECT_OG_IMAGE = sniezan-og
       .project-note .project-credit a:hover {
         text-decoration: underline;
       }
+
+      /* Сьнежань: марознае шкло */
+
+      .custom-player {
+        background: rgba(150, 163, 175, 0.17);
+        border-color: rgba(231, 215, 183, 0.42);
+        box-shadow:
+          0 4px 20px rgba(0, 0, 0, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .player-btn,
+      #repeatBtn {
+        color: #e9d5ac;
+      }
+
+      .custom-player #currentTime,
+      .custom-player #duration {
+        color: #e9d5ac;
+      }
+
+      #seekBar {
+        accent-color: #d8b36a;
+      }
+      /* Выразнасьць аўтара і нумара актыўнага трэка */
+
+      /* Нумары трэкаў і імёны аўтараў */
+
+      .track .track-number,
+      .track .track-author {
+        color: #d8b36a;
+      }
     </style>
   </head>
   <body>
@@ -864,15 +982,52 @@ PROJECT_OG_IMAGE = sniezan-og
           </div>
 
           <div class="player-panel">
-            <audio id="player" controls class="player"></audio>
-            <button
-              id="repeatBtn"
-              type="button"
-              aria-pressed="false"
-              title="Паўтор бягучага трэка"
-            >
-              ↻ Трэк
-            </button>
+            <div class="custom-player">
+              <audio id="player" preload="metadata"></audio>
+
+              <button
+                id="playBtn"
+                class="player-btn"
+                type="button"
+                aria-label="Прайграць"
+              >
+                ▶
+              </button>
+
+              <span id="currentTime">0:00</span>
+
+              <input
+                id="seekBar"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                step="0.1"
+                aria-label="Пазыцыя трэка"
+              />
+
+              <span id="duration">0:00</span>
+
+              <button
+                id="muteBtn"
+                class="player-btn"
+                type="button"
+                aria-label="Выключыць гук"
+              >
+                ♫
+              </button>
+
+              <button
+                id="repeatBtn"
+                class="player-btn repeat-btn"
+                type="button"
+                aria-pressed="false"
+                aria-label="Паўтор бягучага трэка"
+                title="Паўтор бягучага трэка"
+              >
+                ↻
+              </button>
+            </div>
           </div>
           <div class="credit-panel">
             <div class="project-note">
@@ -1184,6 +1339,84 @@ PROJECT_OG_IMAGE = sniezan-og
       const player = document.getElementById("player");
       const repeatBtn = document.getElementById("repeatBtn");
       let repeatTrack = false;
+
+      // Кіраваньне новым прайгравальнікам
+
+      const playBtn = document.getElementById("playBtn");
+      const muteBtn = document.getElementById("muteBtn");
+      const seekBar = document.getElementById("seekBar");
+      const currentTimeLabel = document.getElementById("currentTime");
+      const durationLabel = document.getElementById("duration");
+
+      function formatTime(seconds) {
+        if (!Number.isFinite(seconds)) return "0:00";
+
+        const minutes = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+
+        return minutes + ":" + String(secs).padStart(2, "0");
+      }
+
+      // Прайграваньне і паўза
+      playBtn.addEventListener("click", () => {
+        if (player.paused) {
+          player.play();
+        } else {
+          player.pause();
+        }
+      });
+
+      // Стан кнопкі
+      player.addEventListener("play", () => {
+        playBtn.textContent = "Ⅱ";
+        playBtn.setAttribute("aria-label", "Паўза");
+      });
+
+      player.addEventListener("pause", () => {
+        playBtn.textContent = "▶";
+        playBtn.setAttribute("aria-label", "Прайграць");
+      });
+
+      // Працягласьць трэка
+      player.addEventListener("loadedmetadata", () => {
+        durationLabel.textContent = formatTime(player.duration);
+      });
+
+      // Абнаўленьне часу і паласы
+      player.addEventListener("timeupdate", () => {
+        currentTimeLabel.textContent = formatTime(player.currentTime);
+
+        if (Number.isFinite(player.duration) && player.duration > 0) {
+          seekBar.value = (player.currentTime / player.duration) * 100;
+        }
+      });
+
+      // Перамотка
+      seekBar.addEventListener("input", () => {
+        if (Number.isFinite(player.duration) && player.duration > 0) {
+          player.currentTime = (seekBar.value / 100) * player.duration;
+        }
+      });
+
+      // Выключэньне і ўключэньне гуку
+      muteBtn.addEventListener("click", () => {
+        player.muted = !player.muted;
+      });
+
+      player.addEventListener("volumechange", () => {
+        muteBtn.textContent = player.muted ? "♪̸" : "♫";
+        muteBtn.setAttribute(
+          "aria-label",
+          player.muted ? "Уключыць гук" : "Выключыць гук",
+        );
+      });
+
+      // Скід паказьнікаў пры зьмене трэка
+      player.addEventListener("loadstart", () => {
+        currentTimeLabel.textContent = "0:00";
+        durationLabel.textContent = "0:00";
+        seekBar.value = 0;
+      });
 
       repeatBtn.addEventListener("click", () => {
         repeatTrack = !repeatTrack;
