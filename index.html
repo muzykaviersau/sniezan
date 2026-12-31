@@ -14,6 +14,7 @@ PROJECT_OG_IMAGE = sniezan-og
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="image" href="images/sniezan-background.webp" />
 
     <title>Сьнежань | Музыка Вершаў</title>
 
@@ -54,6 +55,9 @@ PROJECT_OG_IMAGE = sniezan-og
       rel="stylesheet"
     />
     <style>
+      html {
+        background-color: #1a1a1a;
+      }
       @font-face {
         font-family: "CormorantLocal";
         src: url("fonts/cormorant-regular.woff2") format("woff2");
@@ -69,6 +73,7 @@ PROJECT_OG_IMAGE = sniezan-og
       }
       body {
         min-height: 100vh;
+        margin: 0;
 
         background:
           linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)),
@@ -77,6 +82,7 @@ PROJECT_OG_IMAGE = sniezan-og
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
+        background-attachment: scroll;
       }
       h2 {
         color: #d8b36a;
@@ -950,6 +956,14 @@ PROJECT_OG_IMAGE = sniezan-og
       .track .track-number,
       .track .track-author {
         color: #d8b36a;
+      }
+      @media (min-width: 901px) {
+        body {
+          min-height: calc(100vh + 20px);
+        }
+        .layout {
+          padding-top: 10px;
+        }
       }
     </style>
   </head>
