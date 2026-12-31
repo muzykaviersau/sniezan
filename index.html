@@ -965,6 +965,20 @@ PROJECT_OG_IMAGE = sniezan-og
           padding-top: 10px;
         }
       }
+      .download-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: #e9d5ac;
+      }
+
+      @media (max-width: 900px) {
+        .download-btn {
+          width: 28px;
+          height: 28px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1041,6 +1055,30 @@ PROJECT_OG_IMAGE = sniezan-og
               >
                 ↻
               </button>
+              <a
+                id="downloadBtn"
+                class="player-btn download-btn"
+                href="#"
+                download
+                aria-label="Сьцягнуць бягучы трэк"
+                title="Сьцягнуць бягучы трэк"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 17v4h14v-4" />
+                </svg>
+              </a>
             </div>
           </div>
           <div class="credit-panel">
@@ -1460,7 +1498,9 @@ PROJECT_OG_IMAGE = sniezan-og
         current = index;
         showPoem(index);
         player.src = tracks[index].url;
-
+        const downloadBtn = document.getElementById("downloadBtn");
+        downloadBtn.href = tracks[index].url;
+        downloadBtn.download = tracks[index].title + ".mp3";
         currentTrack.textContent = tracks[index].title;
 
         currentTrack.style.animation = "none";
